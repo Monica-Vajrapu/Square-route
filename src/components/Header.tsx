@@ -18,24 +18,24 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F6F7F4]/95 backdrop-blur-md border-b border-[#DCE1D9]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
-        {/* Zone 1: Single-line Brand Wordmark */}
+    <header className="fixed top-3.5 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+      <div className="pointer-events-auto max-w-6xl mx-auto bg-white/95 backdrop-blur-md border border-[#E2E6E0] shadow-lg shadow-black/8 rounded-full h-14 sm:h-15 px-4 sm:px-6 flex items-center justify-between gap-4">
+        {/* Zone 1: Brand Wordmark */}
         <button
           type="button"
           onClick={() => handleLinkClick('home')}
-          className="flex items-center gap-2.5 text-[#0B261F] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm cursor-pointer"
+          className="flex items-center gap-2 text-[#0B261F] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 rounded-full cursor-pointer"
         >
-          <BrandMark className="w-7 h-6 text-[#0E3B2E]" />
-          <span className="font-display text-lg font-bold tracking-tight text-[#0B261F] whitespace-nowrap shrink-0">
+          <BrandMark className="w-6 h-5 text-[#0E5A42]" />
+          <span className="font-display text-base sm:text-lg font-bold tracking-tight text-[#0E5A42] whitespace-nowrap shrink-0">
             Square Route
           </span>
         </button>
 
-        {/* Zone 2: Clean single-line multi-page navigation */}
+        {/* Zone 2: Centered single-line navigation links */}
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#44524C]"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#2A3732]"
         >
           {PRIMARY_NAV_PAGES.map((item) => {
             const isActive = currentPage === item.id;
@@ -48,10 +48,10 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
                   handleLinkClick(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                className={`transition-colors whitespace-nowrap shrink-0 py-1 ${
                   isActive
-                    ? 'text-[#0B261F] font-semibold border-[#C6983F]'
-                    : 'border-transparent hover:text-[#0B261F] hover:border-[#C6983F]/60'
+                    ? 'text-[#0E5A42] font-semibold'
+                    : 'hover:text-[#0E5A42]'
                 }`}
               >
                 {item.label}
@@ -60,15 +60,15 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Single Rounded-Full Primary CTA */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => onOpenQuote({ tab: 'quote' })}
-            className={`hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 hover:-translate-y-px shadow-sm whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`hidden sm:inline-flex items-center justify-center px-5 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all duration-200 hover:-translate-y-px shadow-sm whitespace-nowrap shrink-0 cursor-pointer ${
               currentPage === 'quote'
-                ? 'bg-[#DFB664] text-[#061713] font-semibold'
-                : 'text-white bg-[#0B261F] hover:bg-[#061713]'
+                ? 'bg-[#C6983F] text-[#061713]'
+                : 'bg-[#0E5A42] hover:bg-[#093E2D] text-white'
             }`}
           >
             Request Quote
@@ -79,16 +79,16 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-[#0B261F] hover:bg-[#DCE1D9]/60 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-[#0B261F] hover:bg-[#ECEFEA] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile / Tablet Navigation Drawer */}
+      {/* Mobile / Tablet Dropdown Card */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#F6F7F4] border-t border-[#DCE1D9] px-4 py-4 space-y-1.5">
+        <div className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 bg-white border border-[#DCE1D9] rounded-2xl shadow-xl p-3 space-y-1">
           {PRIMARY_NAV_PAGES.map((item) => {
             const isActive = currentPage === item.id;
             return (
@@ -100,10 +100,10 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
                   handleLinkClick(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`block py-2.5 px-3 text-sm rounded-md transition-colors ${
+                className={`block py-2.5 px-4 text-sm rounded-xl transition-colors ${
                   isActive
-                    ? 'bg-[#0B261F] text-white font-semibold'
-                    : 'font-medium text-[#111A16] hover:bg-[#DCE1D9]/50'
+                    ? 'bg-[#0E5A42] text-white font-semibold'
+                    : 'font-medium text-[#111A16] hover:bg-[#F4F6F3]'
                 }`}
               >
                 {item.label}
@@ -116,7 +116,7 @@ export function Header({ currentPage, onNavigate, onOpenQuote }: HeaderProps) {
               setMobileOpen(false);
               onOpenQuote({ tab: 'quote' });
             }}
-            className="w-full mt-2 py-2.5 px-4 text-sm font-semibold text-[#061713] bg-[#DFB664] hover:bg-[#E9C478] rounded-md transition-colors cursor-pointer"
+            className="w-full mt-2 py-2.5 px-4 text-sm font-semibold text-white bg-[#0B261F] hover:bg-[#061713] rounded-full transition-colors cursor-pointer"
           >
             Request Quote
           </button>

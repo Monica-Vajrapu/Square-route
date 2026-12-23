@@ -127,56 +127,52 @@ export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectoryS
           </p>
         </div>
 
-        {/* 6-Tile Executive Gateway Grid (5 Dedicated Pages + Direct Export Desk Card) */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* 6-Tile Half-Image / Half-Page Overlapping Card Grid */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {PAGE_GATEWAYS.map((item) => (
-            <article
-              key={item.id}
-              className="surface-elevated rounded-2xl overflow-hidden flex flex-col justify-between group hover:-translate-y-1 transition-all duration-200"
-            >
-              <div>
-                {/* Clickable Image Banner */}
-                <button
-                  type="button"
-                  onClick={() => onNavigate(item.id)}
-                  className={`block w-full text-left relative h-44 overflow-hidden cursor-pointer ${
+            <article key={item.id} className="group flex flex-col">
+              {/* Top Image Frame */}
+              <button
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className={`block w-full text-left relative h-56 rounded-2xl overflow-hidden shadow-md cursor-pointer ${
+                  item.isStudioCutout
+                    ? 'bg-gradient-to-br from-white via-[#F6F7F4] to-[#E6EDE7] border border-[#DCE1D9]'
+                    : 'bg-[#061713]'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  referrerPolicy="no-referrer"
+                  className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.05] ${
+                    item.isStudioCutout ? 'object-contain p-5 pb-14' : 'object-cover object-center'
+                  }`}
+                />
+                <div
+                  className={`absolute inset-0 ${
                     item.isStudioCutout
-                      ? 'bg-gradient-to-br from-white via-[#F6F7F4] to-[#E8EEE9] border-b border-[#ECEFEA]'
-                      : 'bg-[#061713]'
+                      ? 'bg-gradient-to-t from-[#0B261F]/40 via-transparent to-transparent'
+                      : 'bg-gradient-to-t from-[#061713]/75 via-[#061713]/15 to-transparent'
+                  }`}
+                />
+                <div
+                  className={`absolute top-3.5 left-4 font-mono text-xs font-semibold ${
+                    item.isStudioCutout ? 'text-[#8D661C]' : 'text-[#DFB664]'
                   }`}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt}
-                    referrerPolicy="no-referrer"
-                    className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.05] ${
-                      item.isStudioCutout ? 'object-contain p-5 pb-9' : 'object-cover object-center'
-                    }`}
-                  />
-                  <div
-                    className={`absolute inset-0 ${
-                      item.isStudioCutout
-                        ? 'bg-gradient-to-t from-[#0B261F]/90 via-transparent to-transparent'
-                        : 'bg-gradient-to-t from-[#061713]/85 via-[#061713]/20 to-transparent'
-                    }`}
-                  />
-                  <div
-                    className={`absolute top-3.5 left-4 font-mono text-xs font-semibold ${
-                      item.isStudioCutout ? 'text-[#8D661C]' : 'text-[#DFB664]'
-                    }`}
-                  >
-                    {item.code}
-                  </div>
-                  <div className="absolute bottom-3 left-4 right-4">
-                    <span className="font-mono text-[11px] text-[#F1D28E] tracking-wide">
-                      {item.metric}
-                    </span>
-                  </div>
-                </button>
+                  {item.code}
+                </div>
+              </button>
 
-                <div className="p-6">
-                  {/* Clickable Heading directly navigating to that page */}
-                  <h3 className="font-display text-2xl font-semibold text-[#0B261F]">
+              {/* Overlapping Matter Card: Half over Image, Half over Page */}
+              <div className="relative z-10 mx-3.5 -mt-16 flex-1 bg-white rounded-2xl border border-[#DCE1D9] shadow-lg shadow-[#0B261F]/8 p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-xl">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold text-[#8D661C] tracking-wide">
+                    {item.metric}
+                  </p>
+
+                  <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#0B261F]">
                     <button
                       type="button"
                       onClick={() => onNavigate(item.id)}
@@ -189,7 +185,7 @@ export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectoryS
 
                   <p className="mt-2.5 text-sm text-[#44524C] leading-relaxed">{item.summary}</p>
 
-                  <ul className="mt-4 pt-4 border-t border-[#ECEFEA] space-y-1.5 text-xs text-[#3B4842]">
+                  <ul className="mt-4 pt-3.5 border-t border-[#ECEFEA] space-y-1.5 text-xs text-[#3B4842]">
                     {item.highlights.map((h) => (
                       <li key={h} className="flex items-center gap-2">
                         <span className="w-1 h-1 rounded-full bg-[#C6983F] shrink-0" />
@@ -198,76 +194,86 @@ export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectoryS
                     ))}
                   </ul>
                 </div>
-              </div>
 
-              <div className="px-6 pb-6 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onNavigate(item.id)}
-                  className="w-full py-2.5 px-4 text-xs sm:text-sm font-semibold text-[#0B261F] bg-[#F6F7F4] group-hover:bg-[#0B261F] group-hover:text-white border border-[#DCE1D9] group-hover:border-[#0B261F] rounded-lg transition-colors flex items-center justify-between cursor-pointer"
-                >
-                  <span>{item.ctaLabel}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <div className="mt-5">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(item.id)}
+                    className="w-full py-2.5 px-4 text-xs sm:text-sm font-semibold text-[#0B261F] bg-[#F6F7F4] group-hover:bg-[#0B261F] group-hover:text-white border border-[#DCE1D9] group-hover:border-[#0B261F] rounded-lg transition-colors flex items-center justify-between cursor-pointer"
+                  >
+                    <span>{item.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </article>
           ))}
 
-          {/* 6th Card: Direct Export Desk & Sample Request */}
-          <article className="bg-[#061713] surface-dark-glow text-white rounded-2xl p-6 sm:p-7 border border-[#DFB664]/25 flex flex-col justify-between shadow-xl shadow-black/15">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold text-[#DFB664]">06</span>
-                <span className="font-mono text-[11px] text-[#9BB5AA]">FOB · CIF · Samples</span>
+          {/* 6th Card: Matching Overlapping Dark Export Desk Card */}
+          <article className="group flex flex-col">
+            <div className="relative h-56 rounded-2xl overflow-hidden shadow-md bg-[#061713]">
+              <img
+                src={PDF_IMAGES.handsCarbonSprout}
+                alt="Sustainable Indian coconut shell activated carbon supply"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.05]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#061713]/85 via-[#061713]/25 to-transparent" />
+              <div className="absolute top-3.5 left-4 font-mono text-xs font-semibold text-[#DFB664]">
+                06
+              </div>
+            </div>
+
+            <div className="relative z-10 mx-3.5 -mt-16 flex-1 bg-[#071D17] surface-dark-glow text-white rounded-2xl border border-[#DFB664]/30 shadow-xl shadow-black/20 p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 group-hover:-translate-y-1">
+              <div>
+                <p className="font-mono text-[11px] font-semibold text-[#DFB664] tracking-wide">
+                  FOB · CIF · Pre-Production Samples
+                </p>
+
+                <h3 className="mt-1.5 font-display text-2xl font-semibold text-white leading-snug">
+                  <button
+                    type="button"
+                    onClick={() => onOpenQuote({ tab: 'quote' })}
+                    className="text-left hover:text-[#DFB664] transition-colors cursor-pointer"
+                  >
+                    Export Quote &amp; Sample Desk
+                  </button>
+                </h3>
+
+                <p className="mt-2.5 text-sm text-[#C4D3CC] leading-relaxed">
+                  Submit your target Iodine Value, CTC activity, US mesh range, and discharge port
+                  for matched factory pricing and COA lab samples.
+                </p>
+
+                <dl className="mt-4 pt-3.5 border-t border-white/12 space-y-2 text-xs">
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-[#9BB5AA]">Container Load</dt>
+                    <dd className="font-mono text-white">20ft (10–12 MT) · 40ft HC</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-[#9BB5AA]">Documentation</dt>
+                    <dd className="font-mono text-[#DFB664]">COA · COO · SDS · ISPM 15</dd>
+                  </div>
+                </dl>
               </div>
 
-              <h3 className="mt-5 font-display text-2xl sm:text-[1.65rem] font-semibold text-white leading-snug">
+              <div className="mt-5 space-y-2">
                 <button
                   type="button"
                   onClick={() => onOpenQuote({ tab: 'quote' })}
-                  className="text-left hover:text-[#DFB664] transition-colors cursor-pointer"
+                  className="w-full py-2.5 px-4 text-xs sm:text-sm font-semibold text-[#061713] bg-[#DFB664] hover:bg-[#E9C478] rounded-lg transition-colors flex items-center justify-between cursor-pointer"
                 >
-                  Export Quote &amp; Lab Sample Desk
+                  <span>Request Manufacturing Quote</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
-              </h3>
-
-              <p className="mt-3 text-sm text-[#C4D3CC] leading-relaxed">
-                Ready to source from India? Submit your target Iodine Value, CTC activity, US mesh
-                size, and discharge port for matched factory pricing and pre-production COA samples.
-              </p>
-
-              <dl className="mt-6 pt-5 border-t border-white/12 space-y-3 text-xs">
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-[#9BB5AA]">Minimum Trial</dt>
-                  <dd className="font-mono text-white">Lab Sample / 1–5 MT LCL</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-[#9BB5AA]">Container Load</dt>
-                  <dd className="font-mono text-white">20ft (10–12 MT) · 40ft HC</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-[#9BB5AA]">Documentation</dt>
-                  <dd className="font-mono text-[#DFB664]">COA · COO · SDS · ISPM 15</dd>
-                </div>
-              </dl>
-            </div>
-
-            <div className="mt-7 space-y-2.5">
-              <button
-                type="button"
-                onClick={() => onOpenQuote({ tab: 'quote' })}
-                className="w-full py-2.5 px-4 text-xs sm:text-sm font-semibold text-[#061713] bg-[#DFB664] hover:bg-[#E9C478] rounded-lg transition-colors flex items-center justify-between cursor-pointer"
-              >
-                <span>Request Manufacturing Quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenQuote({ tab: 'sample' })}
-                className="w-full py-2.5 px-4 text-xs sm:text-sm font-medium text-white border border-white/20 hover:border-[#DFB664]/70 hover:bg-white/6 rounded-lg transition-colors text-center cursor-pointer"
-              >
-                Request Pre-Production Lab Sample
-              </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenQuote({ tab: 'sample' })}
+                  className="w-full py-2 px-4 text-xs font-medium text-white border border-white/20 hover:border-[#DFB664]/70 hover:bg-white/6 rounded-lg transition-colors text-center cursor-pointer"
+                >
+                  Request Lab Sample
+                </button>
+              </div>
             </div>
           </article>
         </div>

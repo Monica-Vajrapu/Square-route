@@ -126,13 +126,6 @@ export const PDF_IMAGES = {
   sampleBowl1: '/assets/pdf_images/sample_bowl_1.png',
   sampleBowl2: '/assets/pdf_images/sample_bowl_2.png',
   sampleBowl3: '/assets/pdf_images/sample_bowl_3.png',
-  productGac: '/assets/pdf_images/product_gac.jpg',
-  productPac: '/assets/pdf_images/product_pac.jpg',
-  productEac: '/assets/pdf_images/product_eac.jpg',
-  rawCoconut: '/assets/pdf_images/raw_coconut.jpg',
-  rawCoal: '/assets/pdf_images/raw_coal.jpg',
-  rawWood: '/assets/pdf_images/raw_wood.jpg',
-  heroExportVisual: '/assets/pdf_images/hero_export_visual.jpg',
 };
 
 export const HERO_METRICS = [
@@ -167,7 +160,7 @@ export const PRODUCT_FORMS: ProductForm[] = [
     tagline: 'High-hardness microporous granules for continuous liquid and gas beds',
     description:
       'Irregularly shaped granules manufactured via rotary-kiln steam activation from selected coconut shell charcoal, bituminous coal, or hardwood. Engineered for minimal pressure drop, superior ball pan hardness (up to 99%), and reliable thermal reactivation.',
-    image: PDF_IMAGES.productGac,
+    image: PDF_IMAGES.activatedCarbonPile,
     imageAlt: 'Granular Activated Carbon (GAC) black angular granules',
     iodineRange: '800 – 2,000 mg/g',
     meshRange: '4×8 to 40×80 US Mesh',
@@ -190,7 +183,7 @@ export const PRODUCT_FORMS: ProductForm[] = [
     tagline: 'Fine-milled carbon with rapid adsorption kinetics for batch dosing',
     description:
       'Precision-ground activated carbon passing 100 to 325 US Mesh (including -200 Mesh acid-washed grades). Offers high external surface area and rapid contact equilibrium for chemical decolourization, seasonal taste/odour dosing, and flue gas dioxin abatement.',
-    image: PDF_IMAGES.productPac,
+    image: PDF_IMAGES.sampleBowl1,
     imageAlt: 'Powdered Activated Carbon (PAC) fine milled carbon mound',
     iodineRange: '900 – 1,500 mg/g',
     meshRange: '30×100 to -325 US Mesh',
@@ -213,7 +206,7 @@ export const PRODUCT_FORMS: ProductForm[] = [
     tagline: 'Uniform cylindrical pellets for low-pressure-drop air and gas streams',
     description:
       'Cylindrical extruded pellets (typically 1.5 mm to 4.0 mm diameter) engineered for high-velocity air, biogas, and industrial gas streams. Available un-impregnated or chemically impregnated (KI, KOH, NaOH, Phosphoric Acid) for selective H₂S, ammonia, and acid-gas scrubbing.',
-    image: PDF_IMAGES.productEac,
+    image: PDF_IMAGES.sampleBowl3,
     imageAlt: 'Extruded and Pelletized Activated Carbon (EAC) uniform cylindrical pellets',
     iodineRange: '900 – 1,350 mg/g',
     meshRange: '1.5 mm – 4.0 mm Pellets',
@@ -234,7 +227,7 @@ export const RAW_MATERIAL_BASES: RawMaterialBase[] = [
   {
     id: 'coconut',
     name: 'Coconut Shell-Based',
-    image: PDF_IMAGES.rawCoconut,
+    image: PDF_IMAGES.coconutPalmCarbon,
     poreStructure: 'Predominantly microporous (< 2 nm)',
     strengths: 'Highest mechanical hardness (98–99%), very low ash (1–3%), renewable feedstock',
     idealFor: 'Potable water, VOC gas adsorption, gold recovery (CIL/CIP), supercapacitors',
@@ -243,7 +236,7 @@ export const RAW_MATERIAL_BASES: RawMaterialBase[] = [
   {
     id: 'coal',
     name: 'Coal-Based (Bituminous)',
-    image: PDF_IMAGES.rawCoal,
+    image: PDF_IMAGES.coconutCharcoal,
     poreStructure: 'Balanced micro- and mesoporous distribution',
     strengths: 'Broad molecular weight capture, rugged backwash durability, cost-effective bulk supply',
     idealFor: 'Municipal wastewater, industrial effluent, large-scale colour & organics removal',
@@ -252,7 +245,7 @@ export const RAW_MATERIAL_BASES: RawMaterialBase[] = [
   {
     id: 'wood',
     name: 'Wood-Based',
-    image: PDF_IMAGES.rawWood,
+    image: PDF_IMAGES.handsCarbonSprout,
     poreStructure: 'Meso- and macroporous network (2 – 50+ nm)',
     strengths: 'High methylene blue capacity for large organic colour bodies and viscous liquids',
     idealFor: 'Liquid decolourization, food & beverage refining, chemical intermediates',

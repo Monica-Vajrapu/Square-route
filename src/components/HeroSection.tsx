@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowRight, Download, FileText } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, Download, FileText } from 'lucide-react';
 import { CLIENT_ASSETS, HERO_METRICS, PDF_IMAGES, TDS_GRADES } from '../data/carbonData';
 import type { PageId } from '../types/navigation';
 
@@ -20,93 +20,210 @@ const FEATURED_HERO_GRADES = [
   TDS_GRADES[6], // 1600 IV Super
 ];
 
+const HERO_SCENES = [
+  {
+    id: 'export',
+    label: 'Global Export',
+    image: PDF_IMAGES.palletizationTruck,
+    alt: 'ISPM 15 export palletised activated carbon container loading',
+  },
+  {
+    id: 'water',
+    label: 'Water Treatment',
+    image: PDF_IMAGES.appWater,
+    alt: 'Industrial potable and wastewater treatment facility',
+  },
+  {
+    id: 'air',
+    label: 'Air & Gas',
+    image: PDF_IMAGES.appAirGas,
+    alt: 'Industrial air, biogas, and vapour phase purification facility',
+  },
+  {
+    id: 'energy',
+    label: 'Super Carbon',
+    image: PDF_IMAGES.appSuperBatteries,
+    alt: 'High-surface-area Super Carbon for energy storage and supercapacitors',
+  },
+];
+
 export function HeroSection({ onNavigate, onOpenQuote, onViewProfileSheet }: HeroSectionProps) {
-  const [selectedIdx, setSelectedIdx] = useState(1); // Default EFC 8x30 1100 IV
-  const activeGrade = FEATURED_HERO_GRADES[selectedIdx];
+  const [selectedGradeIdx, setSelectedGradeIdx] = useState(1); // EFC 8x30 1100 IV
+  const [sceneIdx, setSceneIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const activeGrade = FEATURED_HERO_GRADES[selectedGradeIdx];
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(() => {
+      setSceneIdx((prev) => (prev + 1) % HERO_SCENES.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  const goPrev = () =>
+    setSceneIdx((prev) => (prev - 1 + HERO_SCENES.length) % HERO_SCENES.length);
+  const goNext = () =>
+    setSceneIdx((prev) => (prev + 1) % HERO_SCENES.length);
 
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden bg-gradient-to-br from-[#FCFDFB] via-[#F4F6F1] to-[#E8EEE9] text-[#111A16]"
-    >
-      {/* Subtle architectural warm brass & emerald illumination */}
+    <section id="top" className="bg-white text-[#111A16]">
+      {/* TOP FULL-BLEED SLIDING IMAGE CAROUSEL STAGE: Smooth horizontal slide + 3D floating title at bottom edge */}
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse 65% 55% at 88% 8%, rgba(198, 152, 63, 0.14), transparent 65%), radial-gradient(ellipse 50% 45% at 10% 90%, rgba(14, 59, 46, 0.08), transparent 65%)',
-        }}
-        aria-hidden="true"
-      />
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        className="relative w-full h-[380px] sm:h-[460px] lg:h-[520px] bg-[#061713] shadow-[0_24px_48px_-18px_rgba(6,23,19,0.38)] overflow-hidden group"
+      >
+        {/* Horizontal Sliding Track */}
+        <div
+          className="absolute inset-0 flex h-full w-full transition-transform duration-700 ease-in-out will-change-transform"
+          style={{ transform: `translateX(-${sceneIdx * 100}%)` }}
+        >
+          {HERO_SCENES.map((scene) => (
+            <div key={scene.id} className="relative w-full h-full shrink-0">
+              <img
+                src={scene.image}
+                alt={scene.alt}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+          ))}
+        </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-16 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: Crisp Editorial Proposition + Proof Metrics */}
-          <div className="lg:col-span-6 space-y-7">
-            <div>
-              <div className="flex items-center gap-2.5 mb-5">
-                <span className="h-0.5 w-8 bg-[#C6983F]" aria-hidden="true" />
-                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#8D661C]">
-                  India Export Partner · Contract Manufacturing · ASTM QA
-                </p>
-              </div>
+        {/* Subtle gradient only at top (for navbar clarity) & bottom rim (for crisp 3D white title pop) */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(6,22,18,0.42) 0%, rgba(6,22,18,0.08) 38%, rgba(6,22,18,0.18) 60%, rgba(6,22,18,0.82) 100%)',
+          }}
+          aria-hidden="true"
+        />
 
-              <h1 className="font-display text-[clamp(2.45rem,4.4vw,3.85rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-[#071D17]">
-                Activated carbon{' '}
-                <span className="text-[#145542] italic font-semibold">engineered to spec,</span>{' '}
-                delivered worldwide.
-              </h1>
+        {/* Prev / Next Subtle Slide Controls */}
+        <button
+          type="button"
+          onClick={goPrev}
+          aria-label="Previous slide"
+          className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/30 hover:bg-black/55 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all cursor-pointer"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label="Next slide"
+          className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/30 hover:bg-black/55 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all cursor-pointer"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
 
-              <p className="mt-5 text-base sm:text-[1.05rem] text-[#3F4E48] leading-relaxed max-w-xl">
-                Square Route Activated Carbon manages Indian raw material sourcing, rotary-kiln
-                steam activation, batch-wise ASTM laboratory testing, private-label packaging, and
-                FOB or CIF container exports under one accountable partner.
+        {/* Scene Switcher neatly at upper-right below floating navbar */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-26 flex justify-end">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5 text-xs font-medium">
+            {HERO_SCENES.map((scene, idx) => (
+              <button
+                key={scene.id}
+                type="button"
+                onClick={() => setSceneIdx(idx)}
+                className={`pb-0.5 border-b-2 transition-colors whitespace-nowrap cursor-pointer drop-shadow-xs ${
+                  idx === sceneIdx
+                    ? 'text-[#F1D28E] border-[#DFB664] font-semibold'
+                    : 'text-white/85 border-transparent hover:text-white'
+                }`}
+              >
+                {scene.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* UPPER HALF OF THE 3D OVERLAY HEADING: Anchored directly at the bottom rim of the image — NO background box */}
+        <div className="absolute inset-x-0 bottom-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2.5 sm:pb-3.5">
+          <div className="flex items-center justify-between gap-4 mb-2">
+            <div className="flex items-center gap-2.5">
+              <span className="h-0.5 w-7 bg-[#DFB664]" aria-hidden="true" />
+              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#F1D28E] drop-shadow-xs">
+                Square Route Activated Carbon · India Manufacturing &amp; Global Export
               </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => onOpenQuote({ tab: 'quote' })}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-[#0B261F] hover:bg-[#061713] rounded-lg transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-[#0B261F]/20 whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Request Manufacturing Quote
-                  <ArrowRight className="w-4 h-4 text-[#DFB664]" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenQuote({ tab: 'sample', grade: activeGrade.code })}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#0B261F] bg-white hover:bg-[#F6F7F4] border border-[#CBD2C8] hover:border-[#0B261F] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
-                >
-                  Request Lab Sample
-                </button>
-              </div>
             </div>
 
-            {/* 2x2 Architectural Quantitative Proof Grid (No dead vertical void!) */}
-            <div className="pt-6 border-t border-[#D6DDD4] grid grid-cols-2 gap-x-6 gap-y-5">
-              {HERO_METRICS.map((metric) => (
-                <div key={metric.value} className="space-y-1">
-                  <div className="flex items-baseline gap-1.5 flex-wrap">
-                    <span className="font-display text-xl sm:text-2xl font-semibold text-[#0B261F] tabular-nums">
-                      {metric.value}
-                    </span>
-                    <span className="font-mono text-[11px] font-semibold text-[#8D661C] uppercase">
-                      {metric.unit}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#55635D] leading-snug">{metric.label}</p>
-                </div>
+            {/* Minimal Horizontal Slide Progress Bars */}
+            <div className="hidden sm:flex items-center gap-1.5" aria-label="Slide indicators">
+              {HERO_SCENES.map((scene, idx) => (
+                <button
+                  key={scene.id}
+                  type="button"
+                  onClick={() => setSceneIdx(idx)}
+                  aria-label={`Go to ${scene.label} slide`}
+                  className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === sceneIdx ? 'w-7 bg-[#DFB664]' : 'w-2.5 bg-white/40 hover:bg-white/70'
+                  }`}
+                />
               ))}
             </div>
+          </div>
 
-            {/* Authentic PDF Documentation Links */}
-            <div className="pt-5 border-t border-[#D6DDD4] flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs font-medium text-[#3B4842]">
+          <h1
+            className="font-display text-[clamp(2.35rem,5.2vw,4.5rem)] font-semibold leading-[0.96] tracking-[-0.03em] text-white"
+            style={{
+              textShadow: '0 10px 28px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35)',
+            }}
+          >
+            Precision-Activated Carbon
+          </h1>
+        </div>
+      </div>
+
+      {/* LOWER HALF OF THE 3D OVERLAY HEADING: Breaks right across the image seam onto the white page in 3D relief */}
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          className="-mt-2.5 sm:-mt-4 lg:-mt-5 font-display italic text-[clamp(2.25rem,4.9vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-[#0E5A42]"
+          style={{
+            textShadow:
+              '0 14px 28px rgba(7, 29, 23, 0.16), 0 -2px 0 rgba(255, 255, 255, 0.92), 0 2px 0 rgba(255, 255, 255, 0.92)',
+          }}
+        >
+          for Global Industry.
+        </div>
+
+        {/* ALL REMAINING MATTER CONTINUES CLEANLY ON THE WHITE PAGE BELOW (NOT ON THE IMAGE) */}
+        <div className="mt-7 sm:mt-9 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pb-10 border-b border-[#ECEFEA]">
+          {/* Left 7 Columns: Core Description, CTAs & Direct Authentic PDFs */}
+          <div className="lg:col-span-7 space-y-6">
+            <p className="text-base sm:text-lg text-[#3B4A44] leading-relaxed max-w-2xl">
+              One accountable Indian partner from coconut shell sourcing and rotary-kiln steam
+              activation to batch-wise ASTM laboratory testing, private-label packaging, and FOB or
+              CIF container delivery across 30 countries.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5">
+              <button
+                type="button"
+                onClick={() => onOpenQuote({ tab: 'quote' })}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-[#0E5A42] hover:bg-[#093E2D] rounded-full transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-[#0E5A42]/20 whitespace-nowrap cursor-pointer"
+              >
+                Request Manufacturing Quote
+                <ArrowRight className="w-4 h-4 text-[#DFB664]" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onOpenQuote({ tab: 'sample', grade: activeGrade.code })}
+                className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#0B261F] bg-[#F5F7F4] hover:bg-[#E7ECE8] border border-[#CBD4CE] rounded-full transition-colors whitespace-nowrap cursor-pointer"
+              >
+                Request Lab Sample
+              </button>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#3B4842]">
               <a
                 href={CLIENT_ASSETS.tdsPdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#0B261F] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 hover:text-[#0E5A42] transition-colors whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5 text-[#8D661C]" />
                 Technical Data Sheets (PDF)
@@ -118,7 +235,7 @@ export function HeroSection({ onNavigate, onOpenQuote, onViewProfileSheet }: Her
                 href={CLIENT_ASSETS.brochurePdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#0B261F] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 hover:text-[#0E5A42] transition-colors whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5 text-[#8D661C]" />
                 Product Brochure (PDF)
@@ -129,7 +246,7 @@ export function HeroSection({ onNavigate, onOpenQuote, onViewProfileSheet }: Her
               <button
                 type="button"
                 onClick={onViewProfileSheet}
-                className="inline-flex items-center gap-1.5 hover:text-[#0B261F] transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 hover:text-[#0E5A42] transition-colors whitespace-nowrap cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5 text-[#8D661C]" />
                 Capability Profile Sheet
@@ -137,216 +254,110 @@ export function HeroSection({ onNavigate, onOpenQuote, onViewProfileSheet }: Her
             </div>
           </div>
 
-          {/* Right Column: Clean HD Visual Bento + Interactive Obsidian ASTM Spec Console */}
-          <div className="lg:col-span-6 space-y-4">
-            {/* Top 2-Tile High-Resolution Authentic Brochure Visual Strip (Zero Chopped Text!) */}
-            <div className="grid grid-cols-12 gap-3.5">
-              <div className="col-span-5 bg-white border border-[#DCE1D9] rounded-2xl p-3 flex flex-col justify-between shadow-sm overflow-hidden">
-                <div className="h-28 sm:h-32 flex items-center justify-center">
-                  <img
-                    src={PDF_IMAGES.coconutPalmCarbon}
-                    alt="100% coconut shell steam-activated carbon granules"
-                    referrerPolicy="no-referrer"
-                    className="max-h-full w-auto object-contain"
-                  />
-                </div>
-                <div className="pt-2 border-t border-[#ECEFEA]">
-                  <p className="text-[11px] font-semibold text-[#0B261F] leading-tight">
-                    Coconut Shell GAC
-                  </p>
-                  <p className="text-[10px] font-mono text-[#617069]">98% Min Hardness</p>
-                </div>
+          {/* Right 5 Columns: Open Editorial Live ASTM Spec Readout on the White Page */}
+          <div className="lg:col-span-5 lg:border-l lg:border-[#E2E7E1] lg:pl-8 space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#8D661C]">
+                  Flagship EFC 8 × 30 GAC
+                </p>
+                <h2 className="mt-0.5 font-display text-xl font-semibold text-[#0B261F]">
+                  {activeGrade.code}
+                </h2>
               </div>
-
-              <div className="col-span-7 relative rounded-2xl overflow-hidden border border-[#DCE1D9] shadow-sm bg-[#081F19] min-h-[168px] sm:min-h-[184px] group">
-                <img
-                  src={PDF_IMAGES.palletizationTruck}
-                  alt="ISPM 15 export palletised activated carbon container loading"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061713]/88 via-[#061713]/25 to-transparent" />
-                <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2 text-white">
-                  <div>
-                    <p className="text-[10px] font-mono uppercase tracking-wider text-[#DFB664]">
-                      Global Container Export
-                    </p>
-                    <p className="text-xs sm:text-sm font-semibold leading-snug">
-                      FOB Indian Port &amp; CIF Worldwide
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('global-reach')}
-                    className="text-[11px] font-semibold text-[#DFB664] hover:underline whitespace-nowrap cursor-pointer"
-                  >
-                    30 Countries →
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Elevated Obsidian-Emerald Live ASTM Grade Inspector */}
-            <div className="rounded-2xl bg-[#071D17] surface-dark-glow text-white border border-[#0B261F] p-5 sm:p-6 shadow-2xl shadow-[#071D17]/20">
-              <div className="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-white/10">
-                <div>
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#DFB664]">
-                    Live ASTM Technical Spec Inspector · 8 × 30 Mesh
-                  </p>
-                  <h2 className="mt-0.5 font-display text-xl font-semibold text-white">
-                    {activeGrade.code}
-                  </h2>
-                </div>
-                <span className="font-mono text-xs text-[#B7C7C0] tabular-nums">
-                  {activeGrade.meshMm}
-                </span>
-              </div>
-
-              {/* 4-Grade Interactive Tabs */}
-              <div
-                role="tablist"
-                aria-label="Select flagship iodine grade"
-                className="mt-4 grid grid-cols-4 gap-1.5 p-1 bg-[#04120E] rounded-lg border border-white/10"
+              <button
+                type="button"
+                onClick={() => onNavigate('specifications')}
+                className="text-xs font-semibold text-[#0E5A42] hover:underline whitespace-nowrap cursor-pointer"
               >
-                {FEATURED_HERO_GRADES.map((grade, idx) => {
-                  const isActive = idx === selectedIdx;
-                  return (
-                    <button
-                      key={grade.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setSelectedIdx(idx)}
-                      className={`py-2 px-2 text-xs font-mono font-medium rounded-md transition-all duration-150 whitespace-nowrap cursor-pointer ${
-                        isActive
-                          ? 'bg-[#DFB664] text-[#061713] font-semibold shadow-xs'
-                          : 'text-[#B7C7C0] hover:text-white'
-                      }`}
-                    >
-                      {grade.iodineNumber} IV
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* 3x2 Tabular Spec Readout */}
-              <dl className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-3.5 pt-1">
-                <div>
-                  <dt className="text-[11px] text-[#9BB5AA]">Iodine (D 4607)</dt>
-                  <dd className="mt-0.5 font-mono text-sm sm:text-base font-semibold text-white tabular-nums">
-                    {activeGrade.iodineSpec}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] text-[#9BB5AA]">CTC (D 3467)</dt>
-                  <dd className="mt-0.5 font-mono text-sm sm:text-base font-semibold text-[#DFB664] tabular-nums">
-                    {activeGrade.ctcActivity}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] text-[#9BB5AA]">Density (D 2854)</dt>
-                  <dd className="mt-0.5 font-mono text-sm font-semibold text-white tabular-nums">
-                    {activeGrade.apparentDensity}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] text-[#9BB5AA]">Hardness (D 3802)</dt>
-                  <dd className="mt-0.5 font-mono text-sm font-semibold text-white tabular-nums">
-                    {activeGrade.ballPanHardness}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] text-[#9BB5AA]">Ash (D 2866)</dt>
-                  <dd className="mt-0.5 font-mono text-xs sm:text-sm text-[#DCE7E2] tabular-nums">
-                    {activeGrade.totalAsh}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] text-[#9BB5AA]">pH (D 3838)</dt>
-                  <dd className="mt-0.5 font-mono text-xs sm:text-sm text-[#DCE7E2] tabular-nums">
-                    {activeGrade.ph}
-                  </dd>
-                </div>
-              </dl>
-
-              {/* Dual Activity Progress Bars */}
-              <div className="mt-4 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <div className="flex items-center justify-between text-[11px] text-[#B7C7C0] mb-1">
-                    <span>Iodine Adsorption</span>
-                    <span className="font-mono tabular-nums text-[#DFB664]">
-                      {activeGrade.iodineNumber} / 1600
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full bg-[#04120E] rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-[#C6983F] to-[#E9C478] transition-all duration-300"
-                      style={{
-                        width: `${Math.min(100, (activeGrade.iodineNumber / 1600) * 100)}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex items-center justify-between text-[11px] text-[#B7C7C0] mb-1">
-                    <span>CTC Vapour Activity</span>
-                    <span className="font-mono tabular-nums text-white">
-                      {activeGrade.ctcMinNum}% Min
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full bg-[#04120E] rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-[#4FA389] transition-all duration-300"
-                      style={{ width: `${Math.min(100, activeGrade.ctcMinNum)}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('specifications')}
-                  className="text-xs font-medium text-[#DFB664] hover:underline whitespace-nowrap cursor-pointer"
-                >
-                  Compare all 7 ASTM sheets →
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenQuote({
-                      tab: 'quote',
-                      product: 'Granular Activated Carbon (GAC)',
-                      grade: activeGrade.code,
-                    })
-                  }
-                  className="text-xs font-semibold text-white hover:text-[#DFB664] transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  Quote this grade →
-                </button>
-              </div>
+                All 7 ASTM TDS →
+              </button>
             </div>
+
+            <div
+              role="tablist"
+              aria-label="Select flagship iodine grade"
+              className="flex items-center gap-5 border-b border-[#E2E7E1]"
+            >
+              {FEATURED_HERO_GRADES.map((grade, idx) => {
+                const isActive = idx === selectedGradeIdx;
+                return (
+                  <button
+                    key={grade.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setSelectedGradeIdx(idx)}
+                    className={`pb-2 text-xs sm:text-sm font-mono transition-colors whitespace-nowrap cursor-pointer border-b-2 -mb-px ${
+                      isActive
+                        ? 'text-[#0E5A42] border-[#0E5A42] font-semibold'
+                        : 'text-[#617069] border-transparent hover:text-[#0B261F]'
+                    }`}
+                  >
+                    {grade.iodineNumber} IV
+                  </button>
+                );
+              })}
+            </div>
+
+            <dl className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-x-6 gap-y-3.5 pt-1">
+              <div>
+                <dt className="text-[11px] text-[#617069]">Iodine (D 4607)</dt>
+                <dd className="font-mono text-sm sm:text-base font-semibold text-[#0B261F] tabular-nums mt-0.5">
+                  {activeGrade.iodineSpec}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] text-[#617069]">CTC (D 3467)</dt>
+                <dd className="font-mono text-sm sm:text-base font-semibold text-[#0E5A42] tabular-nums mt-0.5">
+                  {activeGrade.ctcActivity}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] text-[#617069]">Density (D 2854)</dt>
+                <dd className="font-mono text-sm font-semibold text-[#0B261F] tabular-nums mt-0.5">
+                  {activeGrade.apparentDensity}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] text-[#617069]">Hardness (D 3802)</dt>
+                <dd className="font-mono text-sm font-semibold text-[#0B261F] tabular-nums mt-0.5">
+                  {activeGrade.ballPanHardness}
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
-      </div>
 
-      {/* Authentic PDF Certifications Bar */}
-      <div className="bg-white border-y border-[#DCE1D9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-5">
-          <div className="text-center md:text-left">
-            <p className="text-xs font-semibold text-[#0B261F] tracking-wide">
-              Certified Manufacturing Partner Accreditations
-            </p>
-            <p className="text-xs text-[#55635D] mt-0.5">
-              India Water Quality Association · NSF/ANSI/CAN 61 · URS ISO 9001 &amp; ISO 14001 (UKAS)
-            </p>
+        {/* 4-Metric Quantitative Strip + Certifications Bar on White Canvas */}
+        <div className="py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-[#DCE1D9] border-b border-[#ECEFEA]">
+          {HERO_METRICS.map((metric, idx) => (
+            <div key={metric.value} className={idx === 0 ? 'lg:pr-6' : idx === 3 ? 'lg:pl-6' : 'lg:px-6'}>
+              <div className="flex items-baseline gap-1.5 flex-wrap">
+                <span className="font-display text-xl sm:text-2xl font-semibold text-[#0B261F] tabular-nums">
+                  {metric.value}
+                </span>
+                <span className="font-mono text-[11px] font-semibold text-[#8D661C] uppercase">
+                  {metric.unit}
+                </span>
+              </div>
+              <p className="text-xs text-[#55635D] mt-1 leading-snug">{metric.label}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="py-8 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6B7872]">
+            Certified Manufacturing Standards &amp; Accreditations
+          </p>
+          <div className="mt-4 flex justify-center">
+            <img
+              src={PDF_IMAGES.certificationsStrip}
+              alt="Official certifications: India Water Quality Association, NSF/ANSI/CAN 61, URS ISO 9001 UKAS, URS ISO 14001 UKAS"
+              referrerPolicy="no-referrer"
+              className="h-12 sm:h-14 w-auto object-contain"
+            />
           </div>
-          <img
-            src={PDF_IMAGES.certificationsStrip}
-            alt="Official certifications: India Water Quality Association, NSF/ANSI/CAN 61, URS ISO 9001 UKAS, URS ISO 14001 UKAS"
-            referrerPolicy="no-referrer"
-            className="h-11 sm:h-13 w-auto object-contain"
-          />
         </div>
       </div>
     </section>

@@ -67,8 +67,8 @@ export function ProductPortfolio({ onOpenQuote }: ProductPortfolioProps) {
                     src={form.image}
                     alt={form.imageAlt}
                     referrerPolicy="no-referrer"
-                    className={`w-18 h-16 rounded-lg object-cover shrink-0 border ${
-                      isSelected ? 'border-[#DFB664]/40' : 'border-black/10'
+                    className={`w-18 h-16 rounded-lg object-contain bg-white p-1.5 shrink-0 border ${
+                      isSelected ? 'border-[#DFB664]/50' : 'border-[#DCE1D9]'
                     }`}
                   />
                   <div className="min-w-0 flex-1">
@@ -106,15 +106,15 @@ export function ProductPortfolio({ onOpenQuote }: ProductPortfolioProps) {
 
           {/* Right: Active Form Deep Profile with Large Material Showcase Banner */}
           <div className="lg:col-span-8 bg-white border border-[#DCE1D9] rounded-xl overflow-hidden surface-elevated">
-            {/* Full-Width High-Impact Material Texture Header */}
-            <div className="relative h-52 sm:h-56 w-full bg-[#061713] overflow-hidden group">
+            {/* Full-Width High-Impact Material Studio Header (Authentic PDF Specimen) */}
+            <div className="relative h-56 sm:h-60 w-full bg-gradient-to-b from-white via-[#F6F8F5] to-[#EAEFE9] overflow-hidden group border-b border-[#DCE1D9]">
               <img
                 src={activeForm.image}
                 alt={activeForm.imageAlt}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full h-full object-contain object-center p-6 pb-20 transition-transform duration-500 group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#061713]/92 via-[#061713]/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#061713]/92 via-[#061713]/35 to-transparent" />
               <div className="absolute bottom-5 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
                   <p className="text-xs text-[#DFB664] font-medium">
@@ -242,7 +242,7 @@ export function ProductPortfolio({ onOpenQuote }: ProductPortfolioProps) {
                         src={base.image}
                         alt={base.name}
                         referrerPolicy="no-referrer"
-                        className="w-20 h-20 rounded-xl object-cover border border-[#DCE1D9] shrink-0 bg-white p-1"
+                        className="w-20 h-20 rounded-xl object-contain border border-[#DCE1D9] shrink-0 bg-white p-1.5"
                       />
                       <div>
                         <span className="font-mono text-xs text-[#8B6318] font-semibold">

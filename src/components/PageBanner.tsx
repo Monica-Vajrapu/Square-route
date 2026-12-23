@@ -20,7 +20,7 @@ export function PageBanner({
 }: PageBannerProps) {
   return (
     <section className="bg-[#061713] surface-dark-glow text-white border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 lg:pt-28 lg:pb-14">
         {/* Prominent Back to Home button + breadcrumb on every subpage */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 text-xs text-[#9BB5AA] mb-6">
           <button

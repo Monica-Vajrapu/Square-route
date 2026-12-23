@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, MessageSquareText } from 'lucide-react';
 import { AboutWhySection } from './components/AboutWhySection';
 import { ApplicationsSection } from './components/ApplicationsSection';
 import { DocumentModal } from './components/DocumentModal';
@@ -47,7 +47,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F7F4] text-[#111A16]">
+    <div className="min-h-screen flex flex-col bg-white text-[#111A16]">
       <Header
         currentPage={currentPage}
         onNavigate={navigateTo}
@@ -213,15 +213,24 @@ export default function App() {
         onViewProfileSheet={() => setProfileModalOpen(true)}
       />
 
-      {currentPage !== 'home' && (
+      {currentPage !== 'home' ? (
         <button
           type="button"
           onClick={() => navigateTo('home')}
           aria-label="Back to Home"
-          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#0B261F] hover:bg-[#DFB664] hover:text-[#061713] border border-[#DFB664]/45 rounded-lg shadow-xl shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#0B261F] hover:bg-[#DFB664] hover:text-[#061713] border border-[#DFB664]/45 rounded-full shadow-xl shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => handleOpenQuote({ tab: 'quote' })}
+          aria-label="Quick Request Quote"
+          className="fixed bottom-5 right-5 z-30 w-13 h-13 rounded-full bg-[#0E5A42] hover:bg-[#093E2D] text-white shadow-xl shadow-[#0E5A42]/35 flex items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer"
+        >
+          <MessageSquareText className="w-5 h-5" />
         </button>
       )}
 
