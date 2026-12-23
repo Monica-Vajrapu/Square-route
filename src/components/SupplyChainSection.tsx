@@ -46,15 +46,18 @@ export function SupplyChainSection() {
   const activeSteps = flowMode === 'export' ? EXPORT_SUPPLY_STEPS : STEAM_PROCESS_STEPS;
 
   return (
-    <section id="supply-chain" className="py-16 lg:py-24 bg-white border-b border-[#E1E5DF]">
+    <section id="supply-chain" className="py-16 lg:py-24 bg-white border-b border-[#DCE1D9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#E1E5DF]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#DCE1D9]">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#8D661C] tracking-wide mb-2">
-              End-to-End Export Execution &amp; Manufacturing Supervision
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B261F] tracking-tight">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="h-px w-6 bg-[#C6983F]" aria-hidden="true" />
+              <p className="text-xs font-semibold text-[#8B6318] tracking-wide">
+                End-to-End Export Execution &amp; Manufacturing Supervision
+              </p>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B261F] tracking-tight leading-[1.12]">
               Your local representative in India—from raw shell sourcing to destination port.
             </h2>
           </div>
@@ -65,30 +68,32 @@ export function SupplyChainSection() {
           </p>
         </div>
 
-        {/* Brochure Manufacturing Visual Strip (Real PDF Imagery) */}
+        {/* Brochure Manufacturing Visual Storyboard (Real PDF Imagery) */}
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {MANUFACTURING_GALLERY.map((item) => (
             <div
               key={item.step}
-              className="rounded-xl border border-[#E1E5DF] bg-white overflow-hidden flex flex-col"
+              className="rounded-xl border border-[#DCE1D9] hover:border-[#C6983F]/70 bg-white overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 surface-elevated group"
             >
-              <div className="h-44 w-full bg-white border-b border-[#E1E5DF] overflow-hidden flex items-center justify-center">
+              <div className="h-44 w-full bg-white border-b border-[#ECEFE9] overflow-hidden flex items-center justify-center">
                 <img
                   src={item.image}
                   alt={item.title}
                   referrerPolicy="no-referrer"
                   className={
                     item.fit === 'cover'
-                      ? 'w-full h-full object-cover'
-                      : 'w-full h-full object-contain p-3'
+                      ? 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]'
+                      : 'w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.04]'
                   }
                 />
               </div>
-              <div className="p-4 flex-1 bg-[#F8F9F7]">
-                <span className="font-mono text-xs font-semibold text-[#8D661C]">
+              <div className="p-4 flex-1 bg-[#F6F7F4]">
+                <span className="font-mono text-xs font-semibold text-[#8B6318]">
                   Stage {item.step}
                 </span>
-                <h3 className="mt-1 font-display text-sm font-bold text-[#0B261F]">{item.title}</h3>
+                <h3 className="mt-1 font-display text-base font-semibold text-[#0B261F]">
+                  {item.title}
+                </h3>
                 <p className="mt-1 text-xs text-[#4A5852] leading-snug">{item.caption}</p>
               </div>
             </div>
@@ -96,17 +101,17 @@ export function SupplyChainSection() {
         </div>
 
         {/* Complete 8-Stage Brochure Process Chain Summary */}
-        <div className="mt-5 p-4 bg-[#F8F9F7] border border-[#E1E5DF] rounded-lg">
-          <p className="text-xs font-semibold text-[#0B261F] mb-2">
+        <div className="mt-5 p-4 bg-[#F6F7F4] border border-[#DCE1D9] rounded-xl">
+          <p className="text-xs font-semibold text-[#0B261F] mb-1.5">
             Complete Coconut Shell Activated Carbon Lifecycle (Brochure Process Flow)
           </p>
-          <p className="text-xs font-mono text-[#44524C] leading-relaxed">
+          <p className="text-xs font-mono text-[#3E4C46] leading-relaxed">
             {PROCESS_CHAIN_LABELS.join(' → ')}
           </p>
         </div>
 
         {/* Interactive Process Flow Toggle */}
-        <div className="mt-10 bg-[#081C17] text-white rounded-xl p-6 sm:p-8">
+        <div className="mt-10 bg-[#061713] text-white rounded-xl p-6 sm:p-8 surface-dark-glow border border-[#164E3E]/60 shadow-xl shadow-[#061713]/15">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/12">
             <div>
               <h3 className="font-display text-xl sm:text-2xl font-bold text-white">

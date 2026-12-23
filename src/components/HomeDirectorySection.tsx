@@ -1,0 +1,258 @@
+import { ArrowRight } from 'lucide-react';
+import { PDF_IMAGES } from '../data/carbonData';
+import type { PageId } from '../types/navigation';
+
+interface HomeDirectorySectionProps {
+  onNavigate: (page: PageId) => void;
+  onOpenQuote: (preset?: { tab?: 'quote' | 'sample' | 'technical' }) => void;
+}
+
+interface PageGateway {
+  id: PageId;
+  code: string;
+  heading: string;
+  metric: string;
+  summary: string;
+  highlights: string[];
+  image: string;
+  imageAlt: string;
+  ctaLabel: string;
+}
+
+const PAGE_GATEWAYS: PageGateway[] = [
+  {
+    id: 'products',
+    code: '01',
+    heading: 'Products',
+    metric: 'GAC · PAC · EAC · 3 Feedstocks',
+    summary:
+      'Coconut shell, coal, and wood-based activated carbon in granular, powdered, extruded pellet, acid-washed, and chemically impregnated grades.',
+    highlights: [
+      'US Mesh 4×8 to 325 Mesh',
+      'Pore distribution comparison',
+      'Brochure mesh sample exhibits',
+    ],
+    image: PDF_IMAGES.productGac,
+    imageAlt: 'Granular activated carbon product showcase',
+    ctaLabel: 'Open Products Page',
+  },
+  {
+    id: 'specifications',
+    code: '02',
+    heading: 'Specifications',
+    metric: '7 ASTM TDS · 24 Grades · 20 QC Tests',
+    summary:
+      'Interactive side-by-side EFC 8×30 ASTM comparator (900–1600 IV), complete 24-grade series matrix, US Mesh-to-mm converter, and Typical Export Specs.',
+    highlights: [
+      'ASTM D 4607, D 3467, D 3802',
+      'NSF/ANSI/CAN 61 & ISO 9001/14001',
+      'Direct official PDF downloads',
+    ],
+    image: PDF_IMAGES.activatedCarbonPile,
+    imageAlt: 'Steam-activated coconut shell carbon laboratory specimen',
+    ctaLabel: 'Open Specifications Page',
+  },
+  {
+    id: 'applications',
+    code: '03',
+    heading: 'Applications',
+    metric: '5 Core Sectors · 13 Industrial Uses',
+    summary:
+      'Engineered media across potable & industrial water treatment, air & biogas purification, CIL/CIP gold recovery, EDLC Super Carbon, and filter beds.',
+    highlights: [
+      'Vapour & Liquid phase matrices',
+      'Super Carbon up to 2000+ IV',
+      'Application-to-grade matching',
+    ],
+    image: PDF_IMAGES.appWater,
+    imageAlt: 'Industrial water and effluent purification facility',
+    ctaLabel: 'Open Applications Page',
+  },
+  {
+    id: 'supply-chain',
+    code: '04',
+    heading: 'Supply Chain',
+    metric: '8-Stage Chain · 9 Export Services',
+    summary:
+      'End-to-end Indian manufacturing coordination from coconut shell carbonization and rotary-kiln activation to ISPM 15 palletization and container loading.',
+    highlights: [
+      '25 kg HDPE & 500–1,000 kg FIBC',
+      'Private-label & SGS/Intertek inspection',
+      'Complete export documentation',
+    ],
+    image: PDF_IMAGES.rotaryKiln,
+    imageAlt: 'Rotary kiln high-temperature steam activation plant',
+    ctaLabel: 'Open Supply Chain Page',
+  },
+  {
+    id: 'global-reach',
+    code: '05',
+    heading: 'Global Reach',
+    metric: '30 Countries · 5 Continents',
+    summary:
+      'Active FOB Indian port and CIF destination port container corridors serving Europe, North & South America, Middle East, Africa, and Asia-Pacific.',
+    highlights: [
+      'Interactive trade corridor map',
+      '20ft FCL & 40ft HC scheduling',
+      'One-click CIF port quotations',
+    ],
+    image: PDF_IMAGES.palletizationTruck,
+    imageAlt: 'Palletized activated carbon export cargo loading',
+    ctaLabel: 'Open Global Reach Page',
+  },
+];
+
+export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectorySectionProps) {
+  return (
+    <section className="py-16 lg:py-24 bg-[#F6F7F4] border-b border-[#DCE1D9]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-9 border-b border-[#DCE1D9]">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="h-px w-6 bg-[#C6983F]" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8D661C]">
+                Explore Dedicated Sections
+              </p>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B261F] tracking-tight">
+              Navigate straight to specifications, product grades, applications, or export logistics.
+            </h2>
+          </div>
+          <p className="text-sm text-[#55635D] max-w-md">
+            Click any heading or card below to open its dedicated page with full interactive tables,
+            brochure photography, and verified ASTM documentation.
+          </p>
+        </div>
+
+        {/* 6-Tile Executive Gateway Grid (5 Dedicated Pages + Direct Export Desk Card) */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {PAGE_GATEWAYS.map((item) => (
+            <article
+              key={item.id}
+              className="surface-elevated rounded-2xl overflow-hidden flex flex-col justify-between group hover:-translate-y-1 transition-all duration-200"
+            >
+              <div>
+                {/* Clickable Image Banner */}
+                <button
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className="block w-full text-left relative h-44 bg-[#061713] overflow-hidden cursor-pointer"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.05]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#061713]/85 via-[#061713]/20 to-transparent" />
+                  <div className="absolute top-3.5 left-4 font-mono text-xs font-semibold text-[#DFB664]">
+                    {item.code}
+                  </div>
+                  <div className="absolute bottom-3 left-4 right-4">
+                    <span className="font-mono text-[11px] text-[#E9C478] tracking-wide">
+                      {item.metric}
+                    </span>
+                  </div>
+                </button>
+
+                <div className="p-6">
+                  {/* Clickable Heading directly navigating to that page */}
+                  <h3 className="font-display text-2xl font-semibold text-[#0B261F]">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(item.id)}
+                      className="text-left hover:text-[#8D661C] transition-colors inline-flex items-center gap-2 cursor-pointer"
+                    >
+                      {item.heading}
+                      <ArrowRight className="w-4 h-4 text-[#C6983F] transition-transform duration-200 group-hover:translate-x-1" />
+                    </button>
+                  </h3>
+
+                  <p className="mt-2.5 text-sm text-[#44524C] leading-relaxed">{item.summary}</p>
+
+                  <ul className="mt-4 pt-4 border-t border-[#ECEFEA] space-y-1.5 text-xs text-[#3B4842]">
+                    {item.highlights.map((h) => (
+                      <li key={h} className="flex items-center gap-2">
+                        <span className="w-1 h-1 rounded-full bg-[#C6983F] shrink-0" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="px-6 pb-6 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className="w-full py-2.5 px-4 text-xs sm:text-sm font-semibold text-[#0B261F] bg-[#F6F7F4] group-hover:bg-[#0B261F] group-hover:text-white border border-[#DCE1D9] group-hover:border-[#0B261F] rounded-lg transition-colors flex items-center justify-between cursor-pointer"
+                >
+                  <span>{item.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </article>
+          ))}
+
+          {/* 6th Card: Direct Export Desk & Sample Request */}
+          <article className="bg-[#061713] surface-dark-glow text-white rounded-2xl p-6 sm:p-7 border border-[#DFB664]/25 flex flex-col justify-between shadow-xl shadow-black/15">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-semibold text-[#DFB664]">06</span>
+                <span className="font-mono text-[11px] text-[#9BB5AA]">FOB · CIF · Samples</span>
+              </div>
+
+              <h3 className="mt-5 font-display text-2xl sm:text-[1.65rem] font-semibold text-white leading-snug">
+                <button
+                  type="button"
+                  onClick={() => onOpenQuote({ tab: 'quote' })}
+                  className="text-left hover:text-[#DFB664] transition-colors cursor-pointer"
+                >
+                  Export Quote &amp; Lab Sample Desk
+                </button>
+              </h3>
+
+              <p className="mt-3 text-sm text-[#C4D3CC] leading-relaxed">
+                Ready to source from India? Submit your target Iodine Value, CTC activity, US mesh
+                size, and discharge port for matched factory pricing and pre-production COA samples.
+              </p>
+
+              <dl className="mt-6 pt-5 border-t border-white/12 space-y-3 text-xs">
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-[#9BB5AA]">Minimum Trial</dt>
+                  <dd className="font-mono text-white">Lab Sample / 1–5 MT LCL</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-[#9BB5AA]">Container Load</dt>
+                  <dd className="font-mono text-white">20ft (10–12 MT) · 40ft HC</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-[#9BB5AA]">Documentation</dt>
+                  <dd className="font-mono text-[#DFB664]">COA · COO · SDS · ISPM 15</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="mt-7 space-y-2.5">
+              <button
+                type="button"
+                onClick={() => onOpenQuote({ tab: 'quote' })}
+                className="w-full py-2.5 px-4 text-xs sm:text-sm font-semibold text-[#061713] bg-[#DFB664] hover:bg-[#E9C478] rounded-lg transition-colors flex items-center justify-between cursor-pointer"
+              >
+                <span>Request Manufacturing Quote</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenQuote({ tab: 'sample' })}
+                className="w-full py-2.5 px-4 text-xs sm:text-sm font-medium text-white border border-white/20 hover:border-[#DFB664]/70 hover:bg-white/6 rounded-lg transition-colors text-center cursor-pointer"
+              >
+                Request Pre-Production Lab Sample
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}

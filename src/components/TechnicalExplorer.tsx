@@ -100,15 +100,18 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
   const lowerMm = SIEVE_CONVERSIONS.find((s) => s.sieve === lowerSieve)?.mm ?? '0.60';
 
   return (
-    <section id="specifications" className="py-16 lg:py-24 bg-white border-b border-[#E1E5DF]">
+    <section id="specifications" className="py-16 lg:py-24 bg-white border-b border-[#DCE1D9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header + Authentic Document Links */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E1E5DF]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#DCE1D9]">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#8D661C] tracking-wide mb-2">
-              Technical Specifications &amp; Laboratory Standards
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B261F] tracking-tight">
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span className="h-px w-6 bg-[#C6983F]" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8D661C]">
+                Technical Specifications &amp; Laboratory Standards
+              </p>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B261F] tracking-tight">
               Verified ASTM data sheets, full 24-grade matrix, and sieve tooling.
             </h2>
           </div>
@@ -118,7 +121,7 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
               href={CLIENT_ASSETS.tdsPdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0B261F] bg-[#F1F3F0] hover:bg-[#E1E5DF] rounded-md transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0B261F] bg-[#F6F7F4] hover:bg-[#ECEFEA] border border-[#DCE1D9] rounded-md transition-colors whitespace-nowrap"
             >
               <Download className="w-4 h-4 text-[#0E3B2E]" />
               Download TDS (PDF)
@@ -127,7 +130,7 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
               href={CLIENT_ASSETS.brochurePdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0B261F] bg-[#F1F3F0] hover:bg-[#E1E5DF] rounded-md transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#0B261F] bg-[#F6F7F4] hover:bg-[#ECEFEA] border border-[#DCE1D9] rounded-md transition-colors whitespace-nowrap"
             >
               <Download className="w-4 h-4 text-[#0E3B2E]" />
               Full Brochure (PDF)
@@ -136,12 +139,12 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
         </div>
 
         {/* GAC Technical Note from Technical Data Sheet PDF */}
-        <div className="mt-6 bg-[#F8F9F7] border border-[#E1E5DF] rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div className="mt-6 bg-[#F6F7F4] border border-[#DCE1D9] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <img
             src={PDF_IMAGES.coconutCarbonEmblem}
             alt="Coconut shell based granular steam activated carbon emblem"
             referrerPolicy="no-referrer"
-            className="w-20 h-20 object-contain bg-white rounded-md border border-[#E1E5DF] p-1.5 shrink-0"
+            className="w-20 h-20 object-contain bg-white rounded-lg border border-[#DCE1D9] p-1.5 shrink-0 shadow-xs"
           />
           <div>
             <h3 className="text-xs font-semibold text-[#0B261F]">
@@ -233,14 +236,14 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
             </div>
 
             {/* Side-by-Side ASTM Spec Table */}
-            <div className="overflow-x-auto border border-[#E1E5DF] rounded-xl">
+            <div className="overflow-x-auto surface-elevated rounded-2xl">
               <table className="w-full text-left border-collapse min-w-[640px]">
                 <thead>
-                  <tr className="bg-[#0B261F] text-white">
+                  <tr className="bg-[#061713] text-white">
                     <th className="py-3.5 px-5 text-xs font-semibold tracking-wide">
                       Characters / Parameter
                     </th>
-                    <th className="py-3.5 px-4 text-xs font-semibold tracking-wide text-[#D7AE5E]">
+                    <th className="py-3.5 px-4 text-xs font-semibold tracking-wide text-[#DFB664]">
                       Test Methods
                     </th>
                     {comparedGrades.map((grade) => (
@@ -370,10 +373,10 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
             </div>
 
             {/* Matrix Table */}
-            <div className="overflow-x-auto border border-[#E1E5DF] rounded-xl">
+            <div className="overflow-x-auto surface-elevated rounded-2xl">
               <table className="w-full text-left border-collapse min-w-[740px]">
                 <thead>
-                  <tr className="bg-[#0B261F] text-white text-xs">
+                  <tr className="bg-[#061713] text-white text-xs">
                     <th className="py-3 px-4 font-semibold">Product Grade</th>
                     <th className="py-3 px-4 font-semibold">Type / Loading</th>
                     <th className="py-3 px-4 font-semibold">Iodine Value / pH / MBV</th>
@@ -625,12 +628,12 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
         {/* TAB 4: Typical Commercial & Technical Export Specifications (All 15 Rows) */}
         {activeTab === 'typical' && (
           <div className="mt-8 space-y-4">
-            <div className="overflow-x-auto border border-[#E1E5DF] rounded-xl">
+            <div className="overflow-x-auto surface-elevated rounded-2xl">
               <table className="w-full text-left border-collapse min-w-[540px]">
                 <thead>
-                  <tr className="bg-[#0B261F] text-white text-xs">
+                  <tr className="bg-[#061713] text-white text-xs">
                     <th className="py-3.5 px-5 font-semibold">Parameter</th>
-                    <th className="py-3.5 px-5 font-semibold text-[#D7AE5E]">
+                    <th className="py-3.5 px-5 font-semibold text-[#DFB664]">
                       Unit / Export Specification
                     </th>
                   </tr>

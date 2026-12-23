@@ -8,6 +8,7 @@ export interface InquiryPreset {
   grade?: string;
   mesh?: string;
   application?: string;
+  destination?: string;
 }
 
 interface SavedInquiry {
@@ -79,6 +80,7 @@ export function InquirySection({ preset }: InquirySectionProps) {
     if (preset.tab) setActiveTab(preset.tab);
     if (preset.product) setProductForm(preset.product);
     if (preset.rawMaterial) setRawMaterial(preset.rawMaterial);
+    if (preset.destination) setDestination(preset.destination);
 
     const specParts: string[] = [];
     if (preset.grade) specParts.push(preset.grade);
@@ -158,19 +160,22 @@ export function InquirySection({ preset }: InquirySectionProps) {
   const tabInfo = TAB_LABELS[activeTab];
 
   return (
-    <section id="inquiry" className="py-16 lg:py-24 bg-[#081C17] text-white">
+    <section id="inquiry" className="py-16 lg:py-24 bg-[#061713] surface-dark-glow text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left: Conversion Value Statement & Saved Requests */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-xs font-semibold text-[#D7AE5E] tracking-wide mb-2">
-                One Partner · Complete Supply Chain · Global Reach
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              <div className="flex items-center gap-2.5 mb-2.5">
+                <span className="h-px w-6 bg-[#DFB664]" />
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#DFB664]">
+                  One Partner · Complete Supply Chain · Global Reach
+                </p>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">
                 Partner with Square Route for reliable Indian activated carbon supply.
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#C1CFC8] leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base text-[#C4D3CC] leading-relaxed">
                 Share your target Iodine number, CTC activity, US mesh range, and destination port.
                 Our export desk responds with matched factory capacity, laboratory specifications, and
                 transparent FOB or CIF terms.
@@ -240,7 +245,7 @@ export function InquirySection({ preset }: InquirySectionProps) {
           </div>
 
           {/* Right: Interactive Tabbed Inquiry Form */}
-          <div className="lg:col-span-7 bg-white text-[#111A16] rounded-xl p-6 sm:p-8 border border-[#E1E5DF]">
+          <div className="lg:col-span-7 bg-white text-[#111A16] rounded-2xl p-6 sm:p-8 border border-white/15 shadow-2xl shadow-black/30">
             {/* Action Mode Switcher */}
             <div
               role="tablist"
@@ -530,7 +535,7 @@ export function InquirySection({ preset }: InquirySectionProps) {
                   </p>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 text-sm font-semibold text-white bg-[#0E3B2E] hover:bg-[#081C17] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-6 py-2.5 text-sm font-semibold text-[#061713] bg-[#DFB664] hover:bg-[#E9C478] rounded-md transition-all duration-200 hover:-translate-y-px shadow-md shadow-[#DFB664]/20 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {tabInfo.cta}
                   </button>

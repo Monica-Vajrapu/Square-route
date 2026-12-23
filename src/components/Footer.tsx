@@ -1,64 +1,61 @@
 import { BrandMark } from './BrandMark';
 import { CLIENT_ASSETS } from '../data/carbonData';
+import type { PageId } from '../types/navigation';
 
 interface FooterProps {
+  onNavigate: (page: PageId) => void;
+  onOpenQuote: (preset?: { tab?: 'quote' | 'sample' | 'technical' }) => void;
   onViewProfileSheet: () => void;
 }
 
-export function Footer({ onViewProfileSheet }: FooterProps) {
+const FOOTER_PAGE_LINKS: { id: PageId; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'products', label: 'Products & Feedstocks' },
+  { id: 'specifications', label: 'ASTM Technical Specifications' },
+  { id: 'applications', label: 'Industrial Applications' },
+  { id: 'supply-chain', label: 'Supply Chain & Packaging' },
+  { id: 'global-reach', label: 'Global Export Reach' },
+];
+
+export function Footer({ onNavigate, onOpenQuote, onViewProfileSheet }: FooterProps) {
   return (
-    <footer className="bg-[#061511] text-[#B7C7C0] border-t border-white/10">
+    <footer className="bg-[#05120E] text-[#B7C7C0] border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
           <div className="md:col-span-5 space-y-3">
-            <a href="#top" className="inline-flex items-center gap-2.5 text-white">
-              <BrandMark className="w-7 h-6 text-[#D7AE5E]" />
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              className="inline-flex items-center gap-2.5 text-white cursor-pointer text-left"
+            >
+              <BrandMark className="w-7 h-6 text-[#DFB664]" />
               <span className="font-display text-lg font-bold tracking-tight">
                 Square Route Activated Carbon
               </span>
-            </a>
+            </button>
             <p className="text-xs sm:text-sm text-[#9BB5AA] leading-relaxed max-w-md">
               Indian manufacturing, sourcing, laboratory quality assurance, and global FOB/CIF
               export partner for coconut shell, coal, and wood-based activated carbon.
             </p>
-            <p className="text-xs font-mono text-[#D7AE5E]">
+            <p className="text-xs font-mono text-[#DFB664]">
               NSF/ANSI/CAN 61 · ISO 9001 · ISO 14001 · ISPM 15 Export Palletised
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-2.5 text-xs sm:text-sm">
-            <h4 className="font-display text-sm font-semibold text-white">Navigation</h4>
+            <h4 className="font-display text-sm font-semibold text-white">Pages</h4>
             <ul className="space-y-2">
-              <li>
-                <a href="#about" className="hover:text-white transition-colors">
-                  About &amp; Why Choose Us
-                </a>
-              </li>
-              <li>
-                <a href="#products" className="hover:text-white transition-colors">
-                  Products &amp; Feedstocks
-                </a>
-              </li>
-              <li>
-                <a href="#specifications" className="hover:text-white transition-colors">
-                  ASTM Technical Data Sheets
-                </a>
-              </li>
-              <li>
-                <a href="#applications" className="hover:text-white transition-colors">
-                  Industrial Applications
-                </a>
-              </li>
-              <li>
-                <a href="#supply-chain" className="hover:text-white transition-colors">
-                  Supply Chain &amp; Packaging
-                </a>
-              </li>
-              <li>
-                <a href="#global-reach" className="hover:text-white transition-colors">
-                  Global Export Reach
-                </a>
-              </li>
+              {FOOTER_PAGE_LINKS.map((link) => (
+                <li key={link.id}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(link.id)}
+                    className="hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -97,9 +94,13 @@ export function Footer({ onViewProfileSheet }: FooterProps) {
                 </button>
               </li>
               <li>
-                <a href="#inquiry" className="text-[#D7AE5E] hover:underline">
+                <button
+                  type="button"
+                  onClick={() => onOpenQuote({ tab: 'quote' })}
+                  className="text-[#DFB664] hover:underline cursor-pointer text-left"
+                >
                   Request Quotation or Lab Sample →
-                </a>
+                </button>
               </li>
             </ul>
           </div>

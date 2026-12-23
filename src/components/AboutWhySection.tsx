@@ -8,91 +8,114 @@ import {
 
 export function AboutWhySection() {
   return (
-    <section id="about" className="py-16 lg:py-24 bg-white border-b border-[#E1E5DF]">
+    <section id="about" className="py-16 lg:py-24 bg-[#F6F7F4] border-b border-[#DCE1D9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Split: About Us + Our Value Proposition */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-7 space-y-5">
+        {/* Top Editorial Split: About Us + Dark Monograph Value Proposition */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
             <div>
-              <p className="text-xs font-semibold text-[#8D661C] tracking-wide mb-2">
-                About Square Route Activated Carbon · Manufacturing Heritage Since 2008
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B261F] tracking-tight">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="h-px w-6 bg-[#C6983F]" aria-hidden="true" />
+                <p className="text-xs font-semibold text-[#8B6318] tracking-wide">
+                  About Square Route Activated Carbon · Manufacturing Heritage Since 2008
+                </p>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B261F] tracking-tight leading-[1.12]">
                 {ABOUT_DATA.headline}
               </h2>
             </div>
 
-            <div className="space-y-4 text-sm sm:text-base text-[#44524C] leading-relaxed">
+            <div className="space-y-4 text-sm sm:text-base text-[#3E4C46] leading-relaxed">
               {ABOUT_DATA.paragraphs.map((para) => (
                 <p key={para}>{para}</p>
               ))}
             </div>
 
-            <div className="pt-4 border-t border-[#E1E5DF] flex flex-col sm:flex-row sm:items-center gap-4">
-              <img
-                src={PDF_IMAGES.handsCarbonSprout}
-                alt="Hands holding activated carbon with green sprout from brochure"
-                referrerPolicy="no-referrer"
-                className="w-28 h-20 object-contain rounded-lg border border-[#E1E5DF] bg-white p-1.5 shrink-0"
-              />
+            {/* Editorial Motto & Sustainability Showcase */}
+            <div className="bg-white border border-[#DCE1D9] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center gap-5 surface-elevated">
+              <div className="w-32 h-24 rounded-lg border border-[#ECEFE9] bg-white p-2 flex items-center justify-center shrink-0">
+                <img
+                  src={PDF_IMAGES.handsCarbonSprout}
+                  alt="Hands holding activated carbon with green sprout from brochure"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-contain"
+                />
+              </div>
               <div>
-                <p className="text-xs font-mono text-[#8D661C] font-semibold">
+                <p className="text-xs font-mono text-[#8B6318] font-semibold">
                   Guiding Quality Philosophy
                 </p>
-                <p className="font-display text-xl font-bold text-[#0B261F] mt-0.5">
+                <p className="font-display text-2xl font-semibold text-[#0B261F] mt-0.5 leading-snug">
                   “{ABOUT_DATA.motto}”
                 </p>
-                <p className="text-xs text-[#55635D] mt-1">
+                <p className="text-xs text-[#55635D] mt-1.5">
                   Manufactured to Your Specifications · Quality Monitored · Delivered Worldwide
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right: Our Value Proposition Card */}
-          <div className="lg:col-span-5 bg-[#F8F9F7] border border-[#E1E5DF] rounded-xl p-6 sm:p-8">
-            <p className="text-xs font-semibold text-[#8D661C] tracking-wide">
-              Our Value Proposition
-            </p>
-            <h3 className="mt-1 font-display text-2xl font-bold text-[#0B261F]">
-              Single-point export reliability from India.
-            </h3>
-            <p className="mt-2 text-xs sm:text-sm text-[#55635D] leading-relaxed">
-              Every commercial, technical, and logistics milestone handled under one accountable
-              partner.
-            </p>
+          {/* Right: High-Contrast Dark Value Proposition Monograph Card */}
+          <div className="lg:col-span-5 bg-[#0B261F] text-white rounded-xl p-7 sm:p-8 flex flex-col justify-between surface-dark-glow border border-[#164E3E]/60 shadow-xl shadow-[#061713]/15">
+            <div>
+              <p className="text-xs font-semibold text-[#DFB664] tracking-wide">
+                Our Value Proposition
+              </p>
+              <h3 className="mt-2 font-display text-2xl sm:text-[1.7rem] font-semibold text-white leading-snug">
+                Single-point export reliability from India.
+              </h3>
+              <p className="mt-2.5 text-xs sm:text-sm text-[#BFD0C9] leading-relaxed">
+                Every commercial, technical, quality, and container logistics milestone managed
+                under one accountable export partner.
+              </p>
 
-            <ul className="mt-6 space-y-3.5 border-t border-[#E1E5DF] pt-5">
-              {VALUE_PROPOSITIONS.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-[#1F2C26]">
-                  <Check className="w-4 h-4 text-[#0E3B2E] shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+              <ul className="mt-6 space-y-3.5 border-t border-white/12 pt-6">
+                {VALUE_PROPOSITIONS.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm text-[#EEF3F0]">
+                    <span className="w-5 h-5 rounded-full bg-[#DFB664]/15 flex items-center justify-center shrink-0 mt-0.5">
+                      <Check className="w-3.5 h-3.5 text-[#DFB664]" />
+                    </span>
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-7 pt-5 border-t border-white/12 flex items-center justify-between text-xs text-[#AFC1B9]">
+              <span>FOB Indian Port &amp; CIF Global Supply</span>
+              <span className="font-mono text-[#DFB664]">Up to 150 CTC</span>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Grid: Why Choose Square Route Activated Carbon? (All 8 Points) */}
-        <div className="mt-14 pt-12 border-t border-[#E1E5DF]">
+        {/* Bottom Grid: Why Choose Square Route Activated Carbon? (All 8 Pillars) */}
+        <div className="mt-16 pt-12 border-t border-[#DCE1D9]">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8">
-            <h3 className="font-display text-2xl font-bold text-[#0B261F]">
+            <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#0B261F]">
               Why Choose Square Route Activated Carbon?
             </h3>
-            <span className="text-xs text-[#617069]">
+            <span className="text-xs font-medium text-[#55635D]">
               8 Core Guarantees for International Importers &amp; Industrial Buyers
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {WHY_CHOOSE_US.map((item) => (
               <div
                 key={item.num}
-                className="bg-[#F8F9F7] border border-[#E1E5DF] rounded-xl p-5 space-y-2"
+                className="bg-white border border-[#DCE1D9] hover:border-[#C6983F]/70 rounded-xl p-6 transition-all duration-200 hover:-translate-y-0.5 surface-elevated flex flex-col justify-between"
               >
-                <span className="font-mono text-xs font-semibold text-[#8D661C]">{item.num}.</span>
-                <h4 className="font-display text-base font-bold text-[#0B261F]">{item.title}</h4>
-                <p className="text-xs sm:text-sm text-[#4A5852] leading-relaxed">{item.detail}</p>
+                <div>
+                  <span className="font-display text-2xl font-semibold text-[#C6983F]/80 tabular-nums">
+                    {item.num}
+                  </span>
+                  <h4 className="mt-3 font-display text-base font-semibold text-[#0B261F] leading-snug">
+                    {item.title}
+                  </h4>
+                  <p className="mt-2 text-xs sm:text-sm text-[#4A5852] leading-relaxed">
+                    {item.detail}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
