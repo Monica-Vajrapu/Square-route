@@ -17,6 +17,7 @@ interface PageGateway {
   image: string;
   imageAlt: string;
   ctaLabel: string;
+  isStudioCutout?: boolean;
 }
 
 const PAGE_GATEWAYS: PageGateway[] = [
@@ -32,9 +33,10 @@ const PAGE_GATEWAYS: PageGateway[] = [
       'Pore distribution comparison',
       'Brochure mesh sample exhibits',
     ],
-    image: PDF_IMAGES.productGac,
-    imageAlt: 'Granular activated carbon product showcase',
+    image: PDF_IMAGES.coconutCarbonEmblem,
+    imageAlt: 'Coconut shell granular activated carbon showcase',
     ctaLabel: 'Open Products Page',
+    isStudioCutout: true,
   },
   {
     id: 'specifications',
@@ -51,6 +53,7 @@ const PAGE_GATEWAYS: PageGateway[] = [
     image: PDF_IMAGES.activatedCarbonPile,
     imageAlt: 'Steam-activated coconut shell carbon laboratory specimen',
     ctaLabel: 'Open Specifications Page',
+    isStudioCutout: true,
   },
   {
     id: 'applications',
@@ -136,20 +139,36 @@ export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectoryS
                 <button
                   type="button"
                   onClick={() => onNavigate(item.id)}
-                  className="block w-full text-left relative h-44 bg-[#061713] overflow-hidden cursor-pointer"
+                  className={`block w-full text-left relative h-44 overflow-hidden cursor-pointer ${
+                    item.isStudioCutout
+                      ? 'bg-gradient-to-br from-white via-[#F6F7F4] to-[#E8EEE9] border-b border-[#ECEFEA]'
+                      : 'bg-[#061713]'
+                  }`}
                 >
                   <img
                     src={item.image}
                     alt={item.imageAlt}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.05]"
+                    className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.05] ${
+                      item.isStudioCutout ? 'object-contain p-5 pb-9' : 'object-cover object-center'
+                    }`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#061713]/85 via-[#061713]/20 to-transparent" />
-                  <div className="absolute top-3.5 left-4 font-mono text-xs font-semibold text-[#DFB664]">
+                  <div
+                    className={`absolute inset-0 ${
+                      item.isStudioCutout
+                        ? 'bg-gradient-to-t from-[#0B261F]/90 via-transparent to-transparent'
+                        : 'bg-gradient-to-t from-[#061713]/85 via-[#061713]/20 to-transparent'
+                    }`}
+                  />
+                  <div
+                    className={`absolute top-3.5 left-4 font-mono text-xs font-semibold ${
+                      item.isStudioCutout ? 'text-[#8D661C]' : 'text-[#DFB664]'
+                    }`}
+                  >
                     {item.code}
                   </div>
                   <div className="absolute bottom-3 left-4 right-4">
-                    <span className="font-mono text-[11px] text-[#E9C478] tracking-wide">
+                    <span className="font-mono text-[11px] text-[#F1D28E] tracking-wide">
                       {item.metric}
                     </span>
                   </div>
