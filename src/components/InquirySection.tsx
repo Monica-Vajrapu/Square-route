@@ -245,12 +245,12 @@ export function InquirySection({ preset }: InquirySectionProps) {
           </div>
 
           {/* Right: Interactive Tabbed Inquiry Form */}
-          <div className="lg:col-span-7 bg-white text-[#111A16] rounded-2xl p-6 sm:p-8 border border-white/15 shadow-2xl shadow-black/30">
+          <div className="lg:col-span-7 bg-white text-[#111A16] rounded-2xl p-4 sm:p-8 border border-white/15 shadow-2xl shadow-black/30">
             {/* Action Mode Switcher */}
             <div
               role="tablist"
               aria-label="Inquiry type"
-              className="grid grid-cols-3 gap-1.5 p-1 bg-[#F1F3F0] rounded-lg border border-[#E1E5DF]"
+              className="grid grid-cols-3 gap-1 p-1 bg-[#F1F3F0] rounded-lg border border-[#E1E5DF]"
             >
               {(['quote', 'sample', 'technical'] as const).map((tab) => {
                 const active = activeTab === tab;
@@ -264,17 +264,28 @@ export function InquirySection({ preset }: InquirySectionProps) {
                       setActiveTab(tab);
                       setConfirmation(null);
                     }}
-                    className={`py-2 px-2.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap truncate cursor-pointer ${
+                    className={`py-2 px-1.5 sm:px-2.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                       active
                         ? 'bg-[#0B261F] text-white'
                         : 'text-[#44524C] hover:text-[#0B261F]'
                     }`}
                   >
-                    {tab === 'quote'
-                      ? 'Request Quote'
-                      : tab === 'sample'
-                      ? 'Request Sample'
-                      : 'Technical Desk'}
+                    {tab === 'quote' ? (
+                      <>
+                        <span className="sm:hidden">Quote</span>
+                        <span className="hidden sm:inline">Request Quote</span>
+                      </>
+                    ) : tab === 'sample' ? (
+                      <>
+                        <span className="sm:hidden">Sample</span>
+                        <span className="hidden sm:inline">Request Sample</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="sm:hidden">Technical</span>
+                        <span className="hidden sm:inline">Technical Desk</span>
+                      </>
+                    )}
                   </button>
                 );
               })}

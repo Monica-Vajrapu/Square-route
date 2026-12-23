@@ -107,17 +107,17 @@ const PAGE_GATEWAYS: PageGateway[] = [
 
 export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectorySectionProps) {
   return (
-    <section className="py-16 lg:py-24 bg-[#F6F7F4] border-b border-[#DCE1D9]">
+    <section className="py-12 sm:py-16 lg:py-24 bg-[#F6F7F4] border-b border-[#DCE1D9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-9 border-b border-[#DCE1D9]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-7 sm:pb-9 border-b border-[#DCE1D9]">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2.5 mb-2.5">
+            <div className="flex items-center gap-2.5 mb-2">
               <span className="h-px w-6 bg-[#C6983F]" />
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8D661C]">
                 Explore Dedicated Sections
               </p>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B261F] tracking-tight">
+            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#0B261F] tracking-tight">
               Navigate straight to specifications, product grades, applications, or export logistics.
             </h2>
           </div>
@@ -128,14 +128,14 @@ export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectoryS
         </div>
 
         {/* 6-Tile Half-Image / Half-Page Overlapping Card Grid */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {PAGE_GATEWAYS.map((item) => (
             <article key={item.id} className="group flex flex-col">
               {/* Top Image Frame */}
               <button
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className={`block w-full text-left relative h-56 rounded-2xl overflow-hidden shadow-md cursor-pointer ${
+                className={`block w-full text-left relative h-44 sm:h-56 rounded-2xl overflow-hidden shadow-md cursor-pointer ${
                   item.isStudioCutout
                     ? 'bg-gradient-to-br from-white via-[#F6F7F4] to-[#E6EDE7] border border-[#DCE1D9]'
                     : 'bg-[#061713]'
@@ -146,7 +146,7 @@ export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectoryS
                   alt={item.imageAlt}
                   referrerPolicy="no-referrer"
                   className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.05] ${
-                    item.isStudioCutout ? 'object-contain p-5 pb-14' : 'object-cover object-center'
+                    item.isStudioCutout ? 'object-contain p-4 pb-10 sm:p-5 sm:pb-14' : 'object-cover object-center'
                   }`}
                 />
                 <div
@@ -166,7 +166,7 @@ export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectoryS
               </button>
 
               {/* Overlapping Matter Card: Half over Image, Half over Page */}
-              <div className="relative z-10 mx-3.5 -mt-16 flex-1 bg-white rounded-2xl border border-[#DCE1D9] shadow-lg shadow-[#0B261F]/8 p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-xl">
+              <div className="relative z-10 mx-2.5 sm:mx-3.5 -mt-10 sm:-mt-16 flex-1 bg-white rounded-2xl border border-[#DCE1D9] shadow-lg shadow-[#0B261F]/8 p-4 sm:p-6 flex flex-col justify-between transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-xl">
                 <div>
                   <p className="font-mono text-[11px] font-semibold text-[#8D661C] tracking-wide">
                     {item.metric}
@@ -211,7 +211,7 @@ export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectoryS
 
           {/* 6th Card: Matching Overlapping Dark Export Desk Card */}
           <article className="group flex flex-col">
-            <div className="relative h-56 rounded-2xl overflow-hidden shadow-md bg-[#061713]">
+            <div className="relative h-44 sm:h-56 rounded-2xl overflow-hidden shadow-md bg-[#061713]">
               <img
                 src={PDF_IMAGES.handsCarbonSprout}
                 alt="Sustainable Indian coconut shell activated carbon supply"
@@ -224,7 +224,7 @@ export function HomeDirectorySection({ onNavigate, onOpenQuote }: HomeDirectoryS
               </div>
             </div>
 
-            <div className="relative z-10 mx-3.5 -mt-16 flex-1 bg-[#071D17] surface-dark-glow text-white rounded-2xl border border-[#DFB664]/30 shadow-xl shadow-black/20 p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 group-hover:-translate-y-1">
+            <div className="relative z-10 mx-2.5 sm:mx-3.5 -mt-10 sm:-mt-16 flex-1 bg-[#071D17] surface-dark-glow text-white rounded-2xl border border-[#DFB664]/30 shadow-xl shadow-black/20 p-4 sm:p-6 flex flex-col justify-between transition-all duration-200 group-hover:-translate-y-1">
               <div>
                 <p className="font-mono text-[11px] font-semibold text-[#DFB664] tracking-wide">
                   FOB · CIF · Pre-Production Samples

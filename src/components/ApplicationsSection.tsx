@@ -45,11 +45,11 @@ export function ApplicationsSection({ onOpenQuote }: ApplicationsSectionProps) {
           </p>
         </div>
 
-        {/* Vertical Selector Bar */}
+        {/* Vertical Selector Bar (Clean single-row swipe on mobile) */}
         <div
           role="tablist"
           aria-label="Industrial applications"
-          className="mt-8 flex flex-wrap gap-2"
+          className="mt-6 sm:mt-8 flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1"
         >
           {APPLICATION_VERTICALS.map((app) => {
             const isSelected = app.id === activeAppId;
@@ -60,7 +60,7 @@ export function ApplicationsSection({ onOpenQuote }: ApplicationsSectionProps) {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveAppId(app.id)}
-                className={`px-4 py-2.5 text-sm font-medium rounded-lg border transition-all duration-150 whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded-lg border transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-[#0B261F] text-white border-[#0B261F] shadow-md shadow-[#061713]/15'
                     : 'bg-white text-[#3B4842] border-[#DCE1D9] hover:border-[#0E3B2E]'
@@ -73,7 +73,7 @@ export function ApplicationsSection({ onOpenQuote }: ApplicationsSectionProps) {
         </div>
 
         {/* Active Application Panel */}
-        <div className="mt-6 bg-white border border-[#DCE1D9] rounded-xl p-6 sm:p-8 surface-elevated">
+        <div className="mt-5 sm:mt-6 bg-white border border-[#DCE1D9] rounded-xl p-4 sm:p-8 surface-elevated">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-5">
               <div>
@@ -264,13 +264,13 @@ export function ApplicationsSection({ onOpenQuote }: ApplicationsSectionProps) {
         </div>
 
         {/* Brochure Page 12: Complete Vapour Phase & Liquid Phase Industry Reference Matrix */}
-        <div className="mt-12 bg-white border border-[#E1E5DF] rounded-xl p-6 sm:p-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E1E5DF]">
+        <div className="mt-10 sm:mt-12 bg-white border border-[#E1E5DF] rounded-xl p-4 sm:p-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-[#E1E5DF]">
             <div>
               <p className="text-xs font-semibold text-[#8D661C]">
                 Domestic &amp; Industrial Use Directory
               </p>
-              <h3 className="mt-1 font-display text-2xl font-bold text-[#0B261F]">
+              <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#0B261F]">
                 Complete Vapour Phase &amp; Liquid Phase Industry Matrix
               </h3>
             </div>
@@ -278,33 +278,33 @@ export function ApplicationsSection({ onOpenQuote }: ApplicationsSectionProps) {
             <div
               role="tablist"
               aria-label="Filter industry matrix by phase"
-              className="inline-flex p-1 bg-[#F1F3F0] rounded-lg border border-[#E1E5DF] self-start md:self-auto"
+              className="grid grid-cols-2 sm:inline-flex p-1 bg-[#F1F3F0] rounded-lg border border-[#E1E5DF] w-full sm:w-auto"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={phaseView === 'vapour'}
                 onClick={() => setPhaseView('vapour')}
-                className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   phaseView === 'vapour'
                     ? 'bg-[#0B261F] text-white'
                     : 'text-[#44524C] hover:text-[#0B261F]'
                 }`}
               >
-                Vapour Phase (7 Industries)
+                Vapour Phase (7)
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={phaseView === 'liquid'}
                 onClick={() => setPhaseView('liquid')}
-                className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   phaseView === 'liquid'
                     ? 'bg-[#0B261F] text-white'
                     : 'text-[#44524C] hover:text-[#0B261F]'
                 }`}
               >
-                Liquid Phase (6 Industries)
+                Liquid Phase (6)
               </button>
             </div>
           </div>

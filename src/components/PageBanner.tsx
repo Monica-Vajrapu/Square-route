@@ -20,7 +20,7 @@ export function PageBanner({
 }: PageBannerProps) {
   return (
     <section className="bg-[#061713] surface-dark-glow text-white border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-10 lg:pt-28 lg:pb-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-14">
         {/* Prominent Back to Home button + breadcrumb on every subpage */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 text-xs text-[#9BB5AA] mb-6">
           <button
@@ -83,8 +83,8 @@ export function SubpageFooterStrip({
   onOpenQuote,
 }: SubpageFooterStripProps) {
   return (
-    <section className="bg-[#F6F7F4] border-t border-[#DCE1D9] py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <section className="bg-[#F6F7F4] border-t border-[#DCE1D9] py-8 sm:py-10 pb-20 sm:pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 sm:gap-6">
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
@@ -99,19 +99,19 @@ export function SubpageFooterStrip({
             <button
               type="button"
               onClick={() => onNavigate(prevPage.id)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium text-[#44524C] hover:text-[#0B261F] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-[#44524C] hover:text-[#0B261F] transition-colors cursor-pointer"
             >
-              Previous: {prevPage.label}
+              Prev: {prevPage.label}
             </button>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
           {nextPage && (
             <button
               type="button"
               onClick={() => onNavigate(nextPage.id)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0B261F] bg-white hover:bg-[#ECEFEA] border border-[#CBD2C8] rounded-md transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0B261F] bg-white hover:bg-[#ECEFEA] border border-[#CBD2C8] rounded-md transition-colors cursor-pointer"
             >
               Next: {nextPage.label}
               <ArrowRight className="w-4 h-4 text-[#0E3B2E]" />
@@ -122,7 +122,7 @@ export function SubpageFooterStrip({
             <button
               type="button"
               onClick={onOpenQuote}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#061713] bg-[#DFB664] hover:bg-[#E9C478] rounded-md transition-all duration-200 hover:-translate-y-px shadow-sm cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#061713] bg-[#DFB664] hover:bg-[#E9C478] rounded-md transition-all duration-200 hover:-translate-y-px shadow-sm cursor-pointer"
             >
               Request Export Quote
               <ArrowRight className="w-4 h-4" />

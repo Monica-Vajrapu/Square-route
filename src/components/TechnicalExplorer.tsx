@@ -156,18 +156,18 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
           </div>
         </div>
 
-        {/* Segmented Control Tabs */}
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+        {/* Segmented Control Tabs (Swipeable single row on mobile) */}
+        <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4">
           <div
             role="tablist"
             aria-label="Technical specification views"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F1F3F0] rounded-lg border border-[#E1E5DF]"
+            className="flex overflow-x-auto no-scrollbar sm:inline-flex sm:flex-wrap items-center gap-1 p-1 bg-[#F1F3F0] rounded-lg border border-[#E1E5DF] max-w-full"
           >
             {[
-              { id: 'tds' as const, label: 'EFC 8×30 ASTM TDS (7 Grades)' },
-              { id: 'matrix' as const, label: 'Complete Series Matrix (24 Grades)' },
-              { id: 'sieve-qc' as const, label: 'Mesh Converter & 20 QC Methods' },
-              { id: 'typical' as const, label: 'Typical Export Specifications' },
+              { id: 'tds' as const, label: 'EFC 8×30 TDS (7)' },
+              { id: 'matrix' as const, label: 'Series Matrix (24)' },
+              { id: 'sieve-qc' as const, label: 'Mesh & 20 QC Tests' },
+              { id: 'typical' as const, label: 'Typical Export Specs' },
             ].map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -177,7 +177,7 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active ? 'bg-[#0B261F] text-white' : 'text-[#44524C] hover:text-[#0B261F]'
                   }`}
                 >
@@ -236,6 +236,9 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
             </div>
 
             {/* Side-by-Side ASTM Spec Table */}
+            <p className="sm:hidden text-[11px] font-mono text-[#617069]">
+              Swipe table horizontally to compare grades →
+            </p>
             <div className="overflow-x-auto surface-elevated rounded-2xl">
               <table className="w-full text-left border-collapse min-w-[640px]">
                 <thead>
@@ -342,8 +345,8 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <label className="flex items-center gap-2.5 text-xs text-[#3B4842]">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 w-full lg:w-auto">
+                <label className="flex items-center justify-between sm:justify-start gap-2.5 text-xs text-[#3B4842]">
                   <span className="whitespace-nowrap">
                     Min Iodine: <strong className="font-mono tabular-nums">{minIodine} mg/g</strong>
                   </span>
@@ -354,11 +357,11 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
                     step={100}
                     value={minIodine}
                     onChange={(e) => setMinIodine(Number(e.target.value))}
-                    className="w-28 accent-[#0E3B2E] cursor-pointer"
+                    className="w-32 sm:w-28 accent-[#0E3B2E] cursor-pointer"
                   />
                 </label>
 
-                <div className="relative">
+                <div className="relative w-full sm:w-48">
                   <Search className="w-3.5 h-3.5 text-[#617069] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
@@ -366,7 +369,7 @@ export function TechnicalExplorer({ onOpenQuote }: TechnicalExplorerProps) {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Filter grade or mesh..."
                     aria-label="Filter grades or mesh sizes"
-                    className="pl-8 pr-3 py-1.5 text-xs bg-white border border-[#CBD2C8] rounded-md text-[#111A16] placeholder:text-[#7A8781] w-48"
+                    className="pl-8 pr-3 py-2 sm:py-1.5 text-xs bg-white border border-[#CBD2C8] rounded-md text-[#111A16] placeholder:text-[#7A8781] w-full"
                   />
                 </div>
               </div>

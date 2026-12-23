@@ -63,11 +63,11 @@ export function GlobalReachSection({ onOpenQuote }: GlobalReachSectionProps) {
           </p>
         </div>
 
-        {/* Region Filter Tabs */}
+        {/* Region Filter Tabs (Swipeable single row on mobile) */}
         <div
           role="tablist"
           aria-label="Filter export markets by region"
-          className="mt-8 flex flex-wrap gap-2"
+          className="mt-6 sm:mt-8 flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1"
         >
           {REGION_TABS.map((tab) => {
             const active = regionFilter === tab;
@@ -78,7 +78,7 @@ export function GlobalReachSection({ onOpenQuote }: GlobalReachSectionProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setRegionFilter(tab)}
-                className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-all duration-150 whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-[#0B261F] text-white border-[#0B261F] shadow-md shadow-[#061713]/15'
                     : 'bg-white text-[#44524C] border-[#DCE1D9] hover:border-[#0E3B2E]'
@@ -239,7 +239,7 @@ export function GlobalReachSection({ onOpenQuote }: GlobalReachSectionProps) {
                       application: activeMarket.focus,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#061713] bg-[#DFB664] hover:bg-[#E9C478] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 text-xs font-semibold text-[#061713] bg-[#DFB664] hover:bg-[#E9C478] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Quote CIF {activeMarket.name}
                   <ArrowRight className="w-3.5 h-3.5" />

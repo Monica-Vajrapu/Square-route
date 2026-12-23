@@ -218,9 +218,9 @@ export default function App() {
           type="button"
           onClick={() => navigateTo('home')}
           aria-label="Back to Home"
-          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#0B261F] hover:bg-[#DFB664] hover:text-[#061713] border border-[#DFB664]/45 rounded-full shadow-xl shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+          className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#0B261F] hover:bg-[#DFB664] hover:text-[#061713] border border-[#DFB664]/45 rounded-full shadow-xl shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           Back to Home
         </button>
       ) : (
@@ -228,7 +228,7 @@ export default function App() {
           type="button"
           onClick={() => handleOpenQuote({ tab: 'quote' })}
           aria-label="Quick Request Quote"
-          className="fixed bottom-5 right-5 z-30 w-13 h-13 rounded-full bg-[#0E5A42] hover:bg-[#093E2D] text-white shadow-xl shadow-[#0E5A42]/35 flex items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer"
+          className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#0E5A42] hover:bg-[#093E2D] text-white shadow-xl shadow-[#0E5A42]/35 flex items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer"
         >
           <MessageSquareText className="w-5 h-5" />
         </button>
